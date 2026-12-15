@@ -9,6 +9,7 @@ __pycache__/
 *.pyo
 staticfiles/
 media/
+backups/
 *.log
 db.sqlite3
 .vscode/

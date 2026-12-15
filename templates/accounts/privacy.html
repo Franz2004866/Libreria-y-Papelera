@@ -1,0 +1,28 @@
+{% extends "accounts/base.html" %}
+{% block title %}Política de privacidad | Velvet Paper{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-9">
+<h1>Política de privacidad</h1>
+<p class="text-muted">Última actualización: diciembre de 2026</p>
+<h2>1. Responsable del tratamiento</h2>
+<p>Velvet Paper, librería y papelería virtual. Correo de contacto: {{ default_from_email }}.</p>
+<h2>2. Datos que recopilamos</h2>
+<ul>
+    <li>Datos de registro: correo electrónico, nombre y apellido.</li>
+    <li>Datos de entrega: dirección, ciudad, zona, calle, referencia y teléfono, cuando solicitas entrega a domicilio.</li>
+    <li>Datos de compra: pedidos, detalles, pagos y comprobantes adjuntos.</li>
+    <li>Datos técnicos de sesión necesarios para mantener tu carrito y tu autenticación.</li>
+</ul>
+<h2>3. Finalidad</h2>
+<p>Usamos tus datos para registrar y despachar pedidos, informar su estado, atender consultas y generar reportes agregados de ventas. No los usamos para fines distintos sin tu consentimiento.</p>
+<h2>4. Base legal y consentimiento</h2>
+<p>El tratamiento se apoya en la ejecución del contrato de compra y en tu consentimiento al registrarte, conforme a la normativa vigente de protección de datos personales. Puedes retirar tu consentimiento escribiéndonos al correo de contacto.</p>
+<h2>5. Conservación y seguridad</h2>
+<p>Conservamos los datos mientras sea necesario para cumplir obligaciones legales y comerciales. Las contraseñas se almacenan con hash Argon2, el acceso se controla por roles y las conexiones usan HTTPS en producción.</p>
+<h2>6. Derechos</h2>
+<p>Puedes solicitar acceso, rectificación, actualización o eliminación de tus datos, así como información sobre su uso, escribiendo a {{ default_from_email }}.</p>
+<h2>7. Terceros</h2>
+<p>No vendemos ni compartimos tus datos con terceros con fines publicitarios. Los proveedores de correo y base de datos actúan como encargados del tratamiento.</p>
+<p><a href="{% url 'accounts:register' %}">Volver al registro</a></p>
+</div></div>
+{% endblock %}

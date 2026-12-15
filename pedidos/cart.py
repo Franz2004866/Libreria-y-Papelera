@@ -12,7 +12,10 @@ class Cart:
 
     def add(self, variant_id, quantity=1):
         key = str(variant_id)
-        self.data[key] = int(self.data.get(key, 0)) + int(quantity)
+        quantity = int(quantity)
+        if quantity <= 0:
+            return
+        self.data[key] = int(self.data.get(key, 0)) + quantity
         self.save()
 
     def set_quantity(self, variant_id, quantity):
@@ -42,6 +45,8 @@ class Cart:
         result = []
         for variant in variants:
             quantity = self.data.get(str(variant.id), 0)
+            if quantity <= 0:
+                continue
             result.append({
                 "variant": variant,
                 "quantity": quantity,
@@ -53,4 +58,4 @@ class Cart:
         return sum((item["subtotal"] for item in self.items()), Decimal("0.00"))
 
     def count(self):
-        return sum(self.data.values())
+        return sum(value for value in self.data.values() if value > 0)

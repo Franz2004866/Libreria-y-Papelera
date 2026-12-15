@@ -43,6 +43,7 @@ class Order(models.Model):
     delivery_type = models.CharField("tipo de entrega", max_length=20, choices=DeliveryType.choices)
     status = models.CharField("estado", max_length=20, choices=Status.choices, default=Status.PENDING)
     address_snapshot = models.TextField("dirección histórica", blank=True)
+    tracking_reference = models.CharField("referencia de envío", max_length=120, blank=True)
     subtotal = models.DecimalField("subtotal", max_digits=12, decimal_places=2, default=0)
     tax = models.DecimalField("impuestos", max_digits=12, decimal_places=2, default=0)
     shipping_cost = models.DecimalField("costo de envío", max_digits=12, decimal_places=2, default=0)

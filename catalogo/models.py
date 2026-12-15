@@ -1,3 +1,4 @@
+from django.core.validators import FileExtensionValidator
 from django.db import models
 
 
@@ -20,7 +21,13 @@ class Product(models.Model):
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="products")
     name = models.CharField("nombre", max_length=180)
     description = models.TextField("descripción", blank=True)
-    image = models.FileField("imagen", upload_to="products/", blank=True, null=True)
+    image = models.FileField(
+        "imagen",
+        upload_to="products/",
+        blank=True,
+        null=True,
+        validators=[FileExtensionValidator(allowed_extensions=["jpg", "jpeg", "png", "webp"])],
+    )
     active = models.BooleanField("activo", default=True)
     featured = models.BooleanField("destacado", default=False)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -33,6 +40,15 @@ class Product(models.Model):
 
     def __str__(self):
         return self.name
+
+    @property
+    def available(self):
+        return any(variant.available for variant in self.variants.all())
+
+    @property
+    def display_price(self):
+        prices = [variant.price for variant in self.variants.all() if variant.active]
+        return min(prices) if prices else None
 
 
 class ProductVariant(models.Model):

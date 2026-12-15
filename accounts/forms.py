@@ -8,6 +8,10 @@ from .models import User
 class RegisterForm(forms.ModelForm):
     password1 = forms.CharField(label="Contraseña", widget=forms.PasswordInput)
     password2 = forms.CharField(label="Confirmar contraseña", widget=forms.PasswordInput)
+    accept_terms = forms.BooleanField(
+        required=True,
+        label="Acepto los términos de venta y la política de privacidad",
+    )
 
     class Meta:
         model = User
@@ -32,6 +36,7 @@ class RegisterForm(forms.ModelForm):
 
     def save(self, commit=True):
         user = super().save(commit=False)
+        user.terms_accepted = True
         user.set_password(self.cleaned_data["password1"])
         if commit:
             user.save()

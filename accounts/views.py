@@ -6,6 +6,7 @@ from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.views.generic import UpdateView
 
+from config.notifications import send_notification
 from .forms import ProfileForm, RegisterForm
 
 
@@ -19,6 +20,14 @@ def register(request):
         clientes, _ = Group.objects.get_or_create(name="Clientes")
         user.groups.add(clientes)
         login(request, user)
+        send_notification(
+            subject="Bienvenido a Velvet Paper",
+            message=(
+                f"Hola {user.first_name or user.email},\n\n"
+                "Tu cuenta en Velvet Paper fue creada correctamente.\n\nVelvet Paper"
+            ),
+            recipient_list=[user.email],
+        )
         messages.success(request, "Tu cuenta fue creada correctamente.")
         return redirect("accounts:profile")
 
@@ -36,3 +45,11 @@ class ProfileView(LoginRequiredMixin, UpdateView):
     def form_valid(self, form):
         messages.success(self.request, "Tu perfil fue actualizado.")
         return super().form_valid(form)
+
+
+def privacy(request):
+    return render(request, "accounts/privacy.html")
+
+
+def terms(request):
+    return render(request, "accounts/terms.html")

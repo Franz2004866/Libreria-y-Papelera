@@ -1,4 +1,7 @@
+import os
+
 from django import forms
+from django.conf import settings
 
 from .models import Address, Order
 
@@ -27,6 +30,19 @@ class CheckoutForm(forms.Form):
     def __init__(self, *args, user=None, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["address"].queryset = Address.objects.filter(user=user) if user else Address.objects.none()
+
+    def clean_receipt(self):
+        receipt = self.cleaned_data.get("receipt")
+        if not receipt:
+            return receipt
+        allowed_types = {"image/jpeg", "image/png", "image/webp", "application/pdf"}
+        allowed_extensions = {".jpg", ".jpeg", ".png", ".webp", ".pdf"}
+        extension = os.path.splitext(receipt.name)[1].lower()
+        if receipt.content_type not in allowed_types or extension not in allowed_extensions:
+            raise forms.ValidationError("El comprobante debe ser una imagen (JPG/PNG/WebP) o PDF.")
+        if receipt.size > settings.FILE_UPLOAD_MAX_MEMORY_SIZE:
+            raise forms.ValidationError("El comprobante no debe superar 5 MB.")
+        return receipt
 
     def clean(self):
         cleaned = super().clean()

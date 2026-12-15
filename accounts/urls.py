@@ -2,7 +2,7 @@ from django.contrib.auth import views as auth_views
 from django.urls import path, reverse_lazy
 
 from .forms import EmailAuthenticationForm
-from .views import ProfileView, register
+from .views import ProfileView, privacy, register, terms
 
 app_name = "accounts"
 
@@ -23,6 +23,8 @@ urlpatterns = [
         name="logout",
     ),
     path("perfil/", ProfileView.as_view(), name="profile"),
+    path("privacidad/", privacy, name="privacy"),
+    path("terminos/", terms, name="terms"),
     path(
         "recuperar/",
         auth_views.PasswordResetView.as_view(

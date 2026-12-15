@@ -1,7 +1,16 @@
+from decimal import Decimal, InvalidOperation
+
 from django.db.models import Q
 from django.views.generic import DetailView, ListView
 
 from .models import Category, Product
+
+
+def parse_price(value):
+    try:
+        return Decimal(value)
+    except (InvalidOperation, TypeError, ValueError):
+        return None
 
 
 class ProductListView(ListView):
@@ -20,16 +29,18 @@ class ProductListView(ListView):
             queryset = queryset.filter(Q(name__icontains=query) | Q(description__icontains=query))
         if category.isdigit():
             queryset = queryset.filter(category_id=category)
-        if min_price:
-            try:
-                queryset = queryset.filter(variants__price__gte=min_price).distinct()
-            except (TypeError, ValueError):
-                pass
-        if max_price:
-            try:
-                queryset = queryset.filter(variants__price__lte=max_price).distinct()
-            except (TypeError, ValueError):
-                pass
+        min_value = parse_price(min_price) if min_price else None
+        max_value = parse_price(max_price) if max_price else None
+        if min_value is not None:
+            queryset = queryset.filter(
+                variants__active=True,
+                variants__price__gte=min_value,
+            ).distinct()
+        if max_value is not None:
+            queryset = queryset.filter(
+                variants__active=True,
+                variants__price__lte=max_value,
+            ).distinct()
         return queryset
 
     def get_context_data(self, **kwargs):
@@ -39,6 +50,7 @@ class ProductListView(ListView):
         context["selected_category"] = self.request.GET.get("category", "")
         context["min_price"] = self.request.GET.get("min_price", "")
         context["max_price"] = self.request.GET.get("max_price", "")
+        context["querystring"] = self.request.GET.urlencode()
         return context
 
 

@@ -3,12 +3,15 @@ from django.urls import path
 from .views import (
     AddToCartView, CartView, CheckoutView, OrderDetailView, OrderListView,
     RemoveFromCartView, UpdateCartView, CancelOrderView, admin_dashboard,
+    OperatorOrderListView, OperatorOrderUpdateView,
 )
 
 app_name = "pedidos"
 
 urlpatterns = [
     path("panel/", admin_dashboard, name="admin_dashboard"),
+    path("operaciones/", OperatorOrderListView.as_view(), name="operator_orders"),
+    path("operaciones/<int:pk>/estado/", OperatorOrderUpdateView.as_view(), name="operator_status"),
     path("carrito/", CartView.as_view(), name="cart"),
     path("carrito/agregar/<int:variant_id>/", AddToCartView.as_view(), name="cart_add"),
     path("carrito/actualizar/", UpdateCartView.as_view(), name="cart_update"),

@@ -33,6 +33,7 @@ class UserManager(BaseUserManager):
 class User(AbstractUser):
     username = None
     email = models.EmailField("correo electrónico", unique=True)
+    terms_accepted = models.BooleanField("términos aceptados", default=False)
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
