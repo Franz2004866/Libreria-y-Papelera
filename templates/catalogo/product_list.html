@@ -1,0 +1,7 @@
+{% extends "accounts/base.html" %}
+{% block title %}Catálogo | Velvet Paper{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4"><h1>Catálogo</h1><a href="{% url 'pedidos:cart' %}" class="btn btn-outline-dark">Ver carrito</a></div>
+<form class="row g-2 mb-4"><div class="col-md-4"><input class="form-control" name="q" value="{{ query }}" placeholder="Buscar productos"></div><div class="col-md-3"><select class="form-select" name="category"><option value="">Todas las categorías</option>{% for category in categories %}<option value="{{ category.id }}" {% if selected_category == category.id|stringformat:'s' %}selected{% endif %}>{{ category.name }}</option>{% endfor %}</select></div><div class="col-md-2"><input class="form-control" type="number" step="0.01" name="min_price" value="{{ min_price }}" placeholder="Precio mín."></div><div class="col-md-2"><input class="form-control" type="number" step="0.01" name="max_price" value="{{ max_price }}" placeholder="Precio máx."></div><div class="col-md-1"><button class="btn btn-dark w-100">Buscar</button></div></form>
+<div class="row g-4">{% for product in products %}<div class="col-md-4"><div class="card h-100"><div class="card-body"><small>{{ product.category.name }}</small><h5>{{ product.name }}</h5><p>{{ product.description|truncatewords:20 }}</p><a class="btn btn-dark" href="{% url 'catalogo:detail' product.pk %}">Ver producto</a></div></div></div>{% empty %}<p>No hay productos disponibles.</p>{% endfor %}</div>
+{% endblock %}

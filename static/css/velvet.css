@@ -1,0 +1,15 @@
+:root {
+    --velvet: #68465e;
+    --malva: #a77d9d;
+    --lavender: #e7d8e5;
+    --cream: #f8f3eb;
+    --ink: #373039;
+}
+
+body { background: var(--cream) !important; color: var(--ink); }
+.navbar { background: var(--velvet) !important; }
+.btn-dark { background: var(--velvet); border-color: var(--velvet); }
+.btn-dark:hover { background: var(--ink); border-color: var(--ink); }
+.card { border: 0; box-shadow: 0 8px 24px rgba(55, 48, 57, .08); }
+h1, h2, h3, h4, h5 { color: var(--velvet); }
+.table { background: #fff; }
