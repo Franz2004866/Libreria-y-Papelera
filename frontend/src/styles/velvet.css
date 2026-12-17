@@ -1,0 +1,68 @@
+:root {
+  --velvet: #68465e;
+  --velvet-dark: #4f3347;
+  --malva: #a77d9d;
+  --lavender: #e7d8e5;
+  --cream: #f8f3eb;
+  --ink: #373039;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.navbar-velvet {
+  background-color: var(--velvet);
+}
+
+.btn-velvet {
+  background-color: var(--velvet);
+  border-color: var(--velvet);
+  color: #fff;
+}
+
+.btn-velvet:hover,
+.btn-velvet:focus {
+  background-color: var(--velvet-dark);
+  border-color: var(--velvet-dark);
+  color: #fff;
+}
+
+.btn-outline-velvet {
+  color: var(--velvet);
+  border-color: var(--velvet);
+}
+
+.btn-outline-velvet:hover {
+  background-color: var(--velvet);
+  border-color: var(--velvet);
+  color: #fff;
+}
+
+.card-velvet {
+  border: 0;
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 24px rgba(55, 48, 57, 0.08);
+}
+
+h1, h2, h3, h4, h5 {
+  color: var(--velvet);
+}
+
+.product-img-card {
+  height: 200px;
+  object-fit: cover;
+}
+
+.product-placeholder {
+  height: 200px;
+  background-color: var(--lavender);
+  color: var(--velvet);
+}
+
+.badge-featured {
+  background-color: var(--malva);
+  color: #fff;
+}

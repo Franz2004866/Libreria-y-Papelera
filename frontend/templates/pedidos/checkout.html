@@ -1,3 +1,0 @@
-{% extends "accounts/base.html" %}
-{% block title %}Confirmar pedido | Velvet Paper{% endblock %}
-{% block content %}<h1>Confirmar pedido</h1><p>Subtotal: Bs {{ cart_total }}</p><form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button class="btn btn-dark" type="submit">Confirmar pedido</button></form>{% endblock %}
