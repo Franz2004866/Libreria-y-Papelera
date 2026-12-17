@@ -67,12 +67,13 @@ y sigue el enlace enviado.
 ```powershell
 python -m pip install -r requirements.txt
 copy .env.example .env
-python manage.py migrate
-python manage.py setup_roles
-python manage.py seed_demo
-python manage.py createsuperuser
+.\scripts\setup_database.ps1
 python manage.py runserver
 ```
+
+`setup_database.ps1` crea la base de datos si falta, aplica migraciones, crea los roles y
+carga los productos demo. Si prefieres crear solo la base de datos desde SSMS, ejecuta
+`database/create_database.sql` y luego `python manage.py migrate`, `setup_roles` y `seed_demo`.
 
 Para un respaldo manual: `python manage.py backup_db`. La carpeta destino debe tener
 permisos de escritura para la cuenta de servicio de SQL Server. Para producción, revisa

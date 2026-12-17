@@ -245,8 +245,9 @@ VelvetPaper/
 │   └── static/              # css/, js/, img/
 ├── media/                   # Archivos cargados
 ├── backups/                 # Respaldos generados por backup_db
+├── database/                # create_database.sql (creación de la BD)
 ├── docs/                    # SRS, MVC, UML/ER, manual e informe de pruebas
-├── scripts/                 # Utilidades de despliegue y respaldo
+├── scripts/                 # setup_database.ps1 y backup.ps1
 ├── requirements.txt
 ├── README.md
 ├── .env.example
@@ -303,6 +304,7 @@ Para autenticación de SQL Server, coloca `DB_USER` y `DB_PASSWORD`. Cada integr
 ## 15. Comandos de administración
 
 ```powershell
+python manage.py setup_database
 python manage.py check
 python manage.py makemigrations
 python manage.py migrate
@@ -314,6 +316,26 @@ python manage.py backup_db
 python manage.py check --deploy
 python manage.py runserver
 ```
+
+### 15.1 Preparar la base de datos en otro equipo
+
+El repositorio **no incluye** la base de datos ni sus archivos (`.mdf`, `.ldf`, `.bak`, `.sqlite3`).
+Para que un compañero tenga el mismo estado inicial, desde la raíz del proyecto:
+
+```powershell
+.\scripts\setup_database.ps1
+```
+
+Ese script ejecuta `python manage.py setup_database`, que:
+
+1. Crea `VelvetPaperDB` en la instancia de SQL Server configurada en `.env` si no existe.
+2. Aplica todas las migraciones (esquema completo).
+3. Crea los grupos y permisos RBAC (`setup_roles`).
+4. Carga los productos de demostración (`seed_demo`).
+5. Crea el superusuario si se definen `DJANGO_SUPERUSER_EMAIL` y `DJANGO_SUPERUSER_PASSWORD`.
+
+También existe `database/create_database.sql` para crear solo la base de datos desde SSMS.
+Si se define `DJANGO_SUPERUSER_*`, usa contraseñas reales solo en el entorno local, nunca en el repo.
 
 ## 16. Rutas principales
 
