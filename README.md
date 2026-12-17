@@ -77,19 +77,29 @@ Desarrollar una plataforma web de comercio electrónico para Velvet Paper median
 | Control de versiones | Git + GitHub |
 | Pruebas | Django Test Client |
 
-## 6. Arquitectura
+## 6. Arquitectura MVC
 
-El sistema utiliza una arquitectura web de tres capas:
+El sistema usa una arquitectura **Modelo-Vista-Controlador (MVC)** explícita sobre Django:
 
 ```text
 Cliente / navegador
         |
-Presentación: HTML + Bootstrap + CSS + JavaScript
+Vista (V): frontend/templates + frontend/static (Bootstrap y CSS)
         |
-Lógica: Python + Django + vistas + formularios
+Adaptador: views.py (delgado) + backend/core/mvc.py
         |
-Datos: Django ORM + Microsoft SQL Server
+Controlador (C): backend/apps/<app>/controllers/ + services.py + forms.py
+        |
+Modelo (M): backend/apps/<app>/models.py + Django ORM + Microsoft SQL Server
 ```
+
+- **Modelo:** `backend/apps/<app>/models.py` define entidades, relaciones y reglas de negocio.
+- **Vista:** `frontend/templates/` y `frontend/static/` producen la interfaz; sin lógica de negocio.
+- **Controlador:** `controllers/` por aplicación recibe la petición, valida, coordina transacciones
+  y permisos, y devuelve un `ControllerResult`.
+- **Adaptador:** `views.py` solo conecta las URLs con los controladores mediante `mvc_view`.
+
+Detalle completo en `docs/MVC.md`.
 
 ## 7. Módulos del sistema
 
@@ -220,20 +230,23 @@ El carrito se almacena en la sesión de Django y no requiere una tabla permanent
 
 ```text
 VelvetPaper/
-├── accounts/        # Usuarios y autenticación
-├── catalogo/        # Categorías, productos y variantes
-├── inventario/      # Movimientos de stock
-├── pedidos/         # Carrito, pedidos y pagos
-├── config/          # Configuración, correo y contexto global
-├── templates/       # Plantillas HTML
-│   ├── accounts/
-│   ├── catalogo/
-│   └── pedidos/
-├── static/          # CSS y recursos estáticos
-├── media/           # Archivos cargados
-├── backups/         # Respaldos generados por el comando backup_db
-├── docs/            # SRS, diseño UML/ER, manual e informe de pruebas
 ├── manage.py
+├── backend/                 # Servidor Django
+│   ├── config/              # settings, urls, wsgi y asgi
+│   ├── core/                # mvc.py, notifications.py, context_processors.py
+│   │                        # y management/commands/backup_db.py
+│   └── apps/
+│       ├── accounts/        # models.py, controllers/, views.py, forms.py, tests/
+│       ├── catalogo/        # models.py, controllers/, views.py, tests/
+│       ├── inventario/      # models.py, services.py, tests/
+│       └── pedidos/         # models.py, controllers/, services.py, cart.py, tests/
+├── frontend/                # Vista
+│   ├── templates/           # accounts/, catalogo/, pedidos/
+│   └── static/              # css/, js/, img/
+├── media/                   # Archivos cargados
+├── backups/                 # Respaldos generados por backup_db
+├── docs/                    # SRS, MVC, UML/ER, manual e informe de pruebas
+├── scripts/                 # Utilidades de despliegue y respaldo
 ├── requirements.txt
 ├── README.md
 ├── .env.example
@@ -296,7 +309,7 @@ python manage.py migrate
 python manage.py setup_roles
 python manage.py seed_demo
 python manage.py createsuperuser
-python manage.py test accounts catalogo inventario pedidos
+python manage.py test backend.apps.accounts backend.apps.catalogo backend.apps.inventario backend.apps.pedidos
 python manage.py backup_db
 python manage.py check --deploy
 python manage.py runserver
@@ -417,4 +430,4 @@ Para producción, copia `.env.example` y ajusta:
 - `BACKUP_DIR` apuntando a una carpeta con permisos de escritura para la cuenta de servicio de SQL Server, y programa `python manage.py backup_db` una vez al día.
 - `python manage.py check --deploy` para verificar la configuración de seguridad.
 
-Los entregables académicos (SRS, UML/ER, manual e informe de pruebas) están en `docs/`.
+Los entregables académicos (SRS, arquitectura MVC, UML/ER, manual e informe de pruebas) están en `docs/`.

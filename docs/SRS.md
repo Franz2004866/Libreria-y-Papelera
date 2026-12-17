@@ -120,9 +120,15 @@ sobre los modelos del sistema. El panel de operaciones exige pertenecer a `Opera
 
 ## 7. Arquitectura
 
-Aplicación web en tres capas (presentación, lógica y datos) sobre HTTP/HTTPS, siguiendo el
-patrón MVC de Django: plantillas HTML/Bootstrap, vistas y formularios en Python, y ORM sobre
-SQL Server. El carrito se almacena en la sesión de Django; no requiere tabla permanente.
+Aplicación web sobre HTTP/HTTPS que sigue el patrón **Modelo-Vista-Controlador (MVC)**:
+
+- **Modelo:** `models.py` y ORM de Django sobre SQL Server.
+- **Vista:** plantillas HTML/Bootstrap y recursos estáticos.
+- **Controlador:** `backend/apps/<app>/controllers/` y `services.py` por aplicación;
+  `views.py` actúa como adaptador delgado que conecta las URLs con los controladores
+  (`backend/core/mvc.py`).
+
+El carrito se almacena en la sesión de Django; no requiere tabla permanente. Ver `docs/MVC.md`.
 
 ## 8. Requisitos no funcionales
 
@@ -135,7 +141,7 @@ SQL Server. El carrito se almacena en la sesión de Django; no requiere tabla pe
 | RNF-05 | Usabilidad | Diseño responsivo; flujo de compra en 4 pasos | Implementado |
 | RNF-06 | Disponibilidad | 99 % mensual | Requiere infraestructura de producción |
 | RNF-07 | Integridad | Transacciones ACID y consistencia pedido-inventario | Implementado |
-| RNF-08 | Mantenibilidad | Arquitectura modular, código versionado y documentado (PEP 8) | Implementado |
+| RNF-08 | Mantenibilidad | Arquitectura MVC modular, código versionado y documentado (PEP 8) | Implementado |
 | RNF-09 | Portabilidad | Chrome, Firefox, Edge y Safari vigentes | Implementado |
 | RNF-10 | Respaldo | Copias diarias de la base de datos | Comando `backup_db` disponible; programable en producción |
 | RNF-11 | Escalabilidad | Diseño modular por aplicaciones Django | Implementado |

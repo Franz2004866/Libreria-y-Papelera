@@ -1,11 +1,11 @@
 # Informe de pruebas — Velvet Paper
 
-Fecha: 15 de diciembre de 2026 · Django 5.2.20 · SQL Server Express · Python 3.10
+Fecha: 16 de diciembre de 2026 · Django 5.2.20 · SQL Server Express · Python 3.12
 
 ## 1. Comando ejecutado
 
 ```powershell
-python manage.py test accounts catalogo inventario pedidos --verbosity 1
+python manage.py test backend.apps.accounts backend.apps.catalogo backend.apps.inventario backend.apps.pedidos --verbosity 1 --noinput
 ```
 
 **Resultado:** `Ran 32 tests ... OK` · 0 fallos · 0 errores.
@@ -17,6 +17,11 @@ python manage.py check                  # 0 issues
 python manage.py makemigrations --check --dry-run   # No changes detected
 python manage.py check --deploy         # advertencias esperadas en desarrollo; ver README §23
 ```
+
+Después de la conversión a MVC (`docs/MVC.md`) y de la reorganización en `backend/` y
+`frontend/` se repitieron `check`, `makemigrations --check` y las 32 pruebas con el mismo
+resultado: 0 fallos y 0 errores. Las pruebas están divididas en paquetes `tests/test_*.py`
+por aplicación.
 
 ## 2. Cobertura por tipo de prueba
 

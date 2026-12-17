@@ -1,15 +1,18 @@
 # Diseño del sistema — Velvet Paper
 
-## 1. Arquitectura por capas
+## 1. Arquitectura MVC
 
 ```mermaid
 flowchart TD
-    A[Navegador: HTML5 + Bootstrap 5] --> B[Presentación: plantillas Django]
-    B --> C[Lógica: vistas, formularios, servicios y RBAC]
-    C --> D[Datos: ORM de Django]
-    D --> E[(Microsoft SQL Server)]
-    C --> F[Servicio SMTP / consola en desarrollo]
+    A[Navegador] --> B[Vista: templates + static]
+    B --> C[Adaptador: views.py + backend/core/mvc.py]
+    C --> D[Controlador: controllers/ + services.py + forms.py]
+    D --> E[Modelo: models.py + Django ORM]
+    E --> F[(Microsoft SQL Server)]
+    D --> G[Servicio SMTP / consola en desarrollo]
 ```
+
+La separación de responsabilidades se detalla en `docs/MVC.md`.
 
 ## 2. Diagrama de casos de uso
 
@@ -221,10 +224,11 @@ erDiagram
 
 ## 7. Prototipos de interfaz
 
-Las plantillas de `templates/` constituyen el prototipo ejecutable de la interfaz:
+Las plantillas de `frontend/templates/` constituyen el prototipo ejecutable de la interfaz:
 `accounts/base.html` define la estructura (barra de navegación, mensajes y pie con enlaces
 legales) y las plantillas hijas implementan catálogo, detalle, carrito, checkout, pedidos,
-panel de operaciones y dashboard. El diseño usa Bootstrap 5 y la hoja `static/css/velvet.css`.
+panel de operaciones y dashboard. El diseño usa Bootstrap 5 y la hoja
+`frontend/static/css/velvet.css`.
 
 ## 8. Transiciones de estado
 
