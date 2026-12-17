@@ -276,7 +276,7 @@ npm run dev
 ```
 
 Edita `.env` con tu `DATABASE_URL` y un `JWT_SECRET` propio de al menos 32 caracteres.
-El backend corre en `http://localhost:4000` y el frontend en `http://localhost:5173`.
+El backend corre en `http://localhost:4000/api` y el frontend en `http://localhost:5173`.
 
 ### 13.1 Cuentas demo (`npm run db:seed`)
 
@@ -427,3 +427,76 @@ Para producción:
 - Servir el frontend compilado (`npm run build`) desde Express o un servidor estático, siempre por HTTPS.
 - Configurar copias automáticas de PostgreSQL y monitoreo.
 - Verificar con `npm test` y revisar cabeceras/cookies en el navegador.
+
+## 24. Mejoras y correcciones implementadas
+
+### 24.1 Backend y seguridad (Express + Prisma)
+
+- **Validación robusta con Zod:** se blindaron todas las entradas de datos, incluyendo la
+  validación exhaustiva de pedidos (`POST /api/orders`), registro, login, contraseñas,
+  variantes y movimientos de inventario en `backend/src/validators/schemas.js`.
+- **Protección contra fuerza bruta:** `express-rate-limit` en
+  `backend/src/middlewares/rateLimit.js`, aplicado a las rutas de autenticación
+  (25 intentos por 15 minutos; más permisivo en pruebas).
+- **Gestión segura de archivos:** Multer elimina del disco los archivos huérfanos cuando falla
+  una validación o la transacción (`backend/src/middlewares/errorHandler.js`) y reemplaza la
+  imagen anterior al editar productos.
+- **Privacidad de comprobantes:** los comprobantes de pago ya no se exponen como archivos
+  estáticos públicos; se sirven por la ruta protegida `GET /api/orders/:id/receipt` con control
+  de acceso para el dueño del pedido, operadores y administradores. Solo las imágenes de
+  productos se publican en `/uploads/products`.
+- **Recuperación y cambio de contraseña:** tokens temporales criptográficos asociados al hash
+  del usuario en `backend/src/services/auth.service.js`.
+
+### 24.2 Base de datos (PostgreSQL)
+
+- **Esquema 3FN:** sin tablas residuales de Django, con enums y llaves foráneas explícitas en
+  `backend/prisma/schema.prisma` y `database/schema.sql`.
+- **Restricciones CHECK de integridad:** la migración inicial
+  `backend/prisma/migrations/20261217000000_init/migration.sql` garantiza `price >= 0`,
+  `stock >= 0`, `quantity > 0` y `total >= 0`.
+
+### 24.3 Frontend (React + Vite + Bootstrap 5)
+
+- **Gestión de usuarios y roles:** `frontend/src/pages/AdminUsersPage.jsx` permite buscar
+  usuarios, asignar roles (`CUSTOMER`, `OPERATOR`, `ADMIN`) y activar o suspender cuentas.
+- **Edición completa del catálogo:** `frontend/src/pages/AdminCatalogPage.jsx` edita
+  categorías, productos (con reemplazo de imagen) y variantes en línea, además de filtrar y
+  paginar los movimientos de inventario.
+- **Flujo de operaciones:** `frontend/src/pages/OperatorOrdersPage.jsx` permite aprobar o
+  rechazar pedidos y marcar pagos como pagados (`PAID`).
+- **Recuperación de contraseña:** vistas `ForgotPasswordPage.jsx` y `ResetPasswordPage.jsx`.
+- **Carrito y perfil sincronizados:** `frontend/src/context/CartContext.jsx` ajusta cantidades
+  según el stock devuelto por la cotización de la API y limpia el carrito al cerrar sesión.
+
+## 25. Verificación del sistema
+
+### 25.1 Pruebas automatizadas
+
+`npm test` → **15/15 pruebas en verde**:
+
+- Inicialización y salud de la API (`/api/health`).
+- Bloqueo 401 en rutas protegidas.
+- Prevención de inyección de fórmulas en exportaciones CSV.
+- Máquina de estados de pedidos y transiciones de pago.
+- Generación y verificación de tokens de restablecimiento de contraseña.
+- Validaciones de esquemas Zod (registro, pedido, variantes y precios).
+
+### 25.2 Compilación de producción
+
+`npm run build` compila limpiamente los **60 módulos** de Vite/React sin errores ni advertencias.
+
+### 25.3 Puesta en marcha (resumen)
+
+```powershell
+copy .env.example .env
+npm run install:all
+npm run db:push
+npm run db:seed
+npm run dev
+```
+
+- Frontend: `http://localhost:5173`
+- API: `http://localhost:4000/api`
+- Usuarios demo: `admin@velvetpaper.local`, `operador@velvetpaper.local` y
+  `cliente@velvetpaper.local`, contraseña `VelvetDemo!2026`.
